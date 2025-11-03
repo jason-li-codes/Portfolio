@@ -6,13 +6,25 @@ public class FinanceApplication {
 
     public static void main(String[] args) {
 
-        BankAccount account1 = new BankAccount("123", "Brocco", 12500);
-        Valuable account2 = new BankAccount("456", "Bron", 1500);
+        Portfolio myPortfolio = new Portfolio("Jason's got money now that he's been hired", "Jason Li");
+        // Houses
+        myPortfolio.add(new House(2015, 2200, 4));
+        myPortfolio.add(new House(2008, 3100, 5));
+        // Gold
+        myPortfolio.add(new Gold(3.5));
+        myPortfolio.add(new Gold(6.0));
+        // Jewelry
+        myPortfolio.add(new Jewelry("Diamond Necklace", 18));
+        myPortfolio.add(new Jewelry("Wedding Ring", 22));
+        // BankAccounts
+        myPortfolio.add(new BankAccount("Checking Account", "CH1234", 5400));
+        myPortfolio.add(new BankAccount("Savings Account", "SV5678", 22000));
+        // CreditCards
+        myPortfolio.add(new CreditCard("Visa", "CC7890", 2300));
+        myPortfolio.add(new CreditCard("Amex", "CC9988", 7800));
 
-        // try to deposit money into both accounts
-        account1.deposit(100);
-        ((BankAccount) account2).deposit(100);
-        // deposit method will only work on Valuable interface if it is downcast as BankAccount
+        myPortfolio.getMostValuable();
+        myPortfolio.getLeastValuable();
     }
 
 }
